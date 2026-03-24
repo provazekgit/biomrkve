@@ -1,0 +1,100 @@
+/* ===== FORMULA CARDS GRID ===== */
+.formula-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.1rem;
+}
+
+.formula-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border-top: 5px solid var(--card-color, var(--primary));
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+}
+.formula-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow);
+}
+
+.formula-card-header {
+  padding: 1rem 1rem 0.5rem;
+}
+.formula-card-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--card-color, var(--primary));
+}
+
+.formula-card-svg {
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 130px;
+}
+.formula-card-svg svg {
+  max-width: 180px;
+  max-height: 130px;
+  width: 100%;
+  height: auto;
+}
+
+.formula-card-formulas {
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.formula-pill {
+  background: #2D3A2E;
+  color: #A8E6A3;
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.formula-pill-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6fcf68;
+  font-family: 'Nunito', sans-serif;
+}
+.formula-pill-text {
+  color: #E8F5E9;
+}
+
+.formula-card-footer {
+  padding: 0.75rem 1rem 1rem;
+}
+.formula-card-footer .btn-primary {
+  width: 100%;
+  text-align: center;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+}
+
+/* Card colors per shape */
+.card-ctverec    { --card-color: var(--color-ctverec); }
+.card-obdelnik   { --card-color: var(--color-obdelnik); }
+.card-trojuhelnik{ --card-color: var(--color-trojuhelnik); }
+.card-kruh       { --card-color: var(--color-kruh); }
+.card-krychle    { --card-color: var(--color-krychle); }
+.card-kvadr      { --card-color: var(--color-kvadr); }
+.card-valec      { --card-color: var(--color-valec); }
+
+@media (max-width: 480px) {
+  .formula-cards-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .formula-card-svg { min-height: 100px; }
+  .formula-pill { font-size: 0.78rem; }
+}

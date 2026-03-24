@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometrie pro 5. třídu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+<!-- ===== HOME SCREEN ===== -->
+<section id="screen-home" class="screen active">
+  <div class="container">
+    <header class="home-header">
+      <div class="home-hero">
+        <span class="hero-icon">📐</span>
+        <h1>Geometrie</h1>
+        <p class="hero-subtitle">pro 5. třídu</p>
+      </div>
+      <div class="progress-widget" id="home-progress">
+        <span class="progress-label">Celkem správně:</span>
+        <span class="progress-value" id="home-progress-value">0 / 0</span>
+      </div>
+    </header>
+
+    <h2 class="section-title">Co chceš procvičovat?</h2>
+    <div class="topic-grid">
+      <button class="topic-card topic-2d" data-topic="2d-obsah-obvod">
+        <div class="topic-icon">🔷</div>
+        <div class="topic-name">Obsah a obvod</div>
+        <div class="topic-sub">čtverec, obdélník, trojúhelník, kruh</div>
+      </button>
+      <button class="topic-card topic-3d" data-topic="3d-objem-povrch">
+        <div class="topic-icon">📦</div>
+        <div class="topic-name">Objem a povrch</div>
+        <div class="topic-sub">krychle, kvádr, válec</div>
+      </button>
+      <button class="topic-card topic-all" data-topic="all">
+        <div class="topic-icon">🌟</div>
+        <div class="topic-name">Vše dohromady</div>
+        <div class="topic-sub">Mix všech tvarů</div>
+      </button>
+      <button class="topic-card topic-formulas" data-action="formulas">
+        <div class="topic-icon">📖</div>
+        <div class="topic-name">Vzorečky</div>
+        <div class="topic-sub">Prohlédni si vzorce</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMULAS SCREEN ===== -->
+<section id="screen-formulas" class="screen">
+  <div class="container">
+    <div class="screen-nav">
+      <button class="btn-back" id="formulas-back">← Zpět</button>
+      <h2>Vzorečky</h2>
+    </div>
+    <div class="formula-tabs">
+      <button class="tab-btn active" data-tab="2d">Ploché tvary (2D)</button>
+      <button class="tab-btn" data-tab="3d">Prostorová tělesa (3D)</button>
+    </div>
+    <div id="formula-cards-container" class="formula-cards-grid"></div>
+  </div>
+</section>
+
+<!-- ===== QUIZ SCREEN ===== -->
+<section id="screen-quiz" class="screen">
+  <div class="container">
+    <div class="screen-nav">
+      <button class="btn-back" id="quiz-back">← Zpět</button>
+      <div class="quiz-meta">
+        <span id="quiz-question-counter">Otázka 1 / 10</span>
+        <span id="quiz-score-display">Skóre: 0</span>
+      </div>
+    </div>
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="quiz-shape-panel">
+        <div id="quiz-svg-container"></div>
+      </div>
+      <div class="quiz-question-panel">
+        <div class="quiz-question-text" id="quiz-question-text"></div>
+        <div class="quiz-dims" id="quiz-dims"></div>
+        <div class="quiz-formula-hint" id="quiz-formula-hint"></div>
+
+        <div class="quiz-answer-row">
+          <input type="text" id="quiz-answer-input" class="quiz-input" placeholder="Tvůj výsledek" inputmode="decimal" autocomplete="off">
+          <span class="quiz-unit" id="quiz-unit"></span>
+          <button class="btn-primary" id="quiz-submit-btn">OK</button>
+        </div>
+        <div class="quiz-attempts" id="quiz-attempts"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="btn-next hidden" id="quiz-next-btn">Další otázka →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS SCREEN ===== -->
+<section id="screen-results" class="screen">
+  <div class="container">
+    <div class="results-hero">
+      <div class="results-stars" id="results-stars"></div>
+      <div class="results-score" id="results-score"></div>
+      <div class="results-message" id="results-message"></div>
+    </div>
+    <div id="confetti-container"></div>
+    <div class="results-review" id="results-review"></div>
+    <div class="weak-areas" id="weak-areas"></div>
+    <div class="results-actions">
+      <button class="btn-primary" id="results-again-btn">Hrát znovu</button>
+      <button class="btn-secondary" id="results-home-btn">Zpět na výběr</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
